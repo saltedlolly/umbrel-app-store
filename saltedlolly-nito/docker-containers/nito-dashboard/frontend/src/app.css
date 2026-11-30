@@ -1096,6 +1096,111 @@ h2 {
   margin-top: 1rem;
 }
 
+/* Mine Nito (mining.nito.tools) */
+
+.mine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  margin-top: 1rem;
+  border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+  background:
+    radial-gradient(circle at 0% 0%, var(--gold-soft), transparent 55%),
+    var(--surface);
+}
+
+.mine-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.mine-title {
+  margin: 0.6rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.mine-text {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.mine-points {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.mine-cta {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #0f1a33;
+  background: var(--gold);
+}
+
+.mine-cta:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+
+.mine-new {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.mine-connect {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.mine-connect dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.mine-connect dd {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.mine-connect code {
+  color: var(--text);
+  user-select: all;
+}
+
+.mine-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--faint);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .mine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .traffic-totals {
   margin: 0.75rem 0 0;
   font-size: 0.85rem;

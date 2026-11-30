@@ -9,6 +9,7 @@ import { PortNotice } from "./components/PortNotice.js";
 import { BlockCharts } from "./components/BlockCharts.js";
 import { PeerMap } from "./components/PeerMap.js";
 import { MiningPanel } from "./components/MiningPanel.js";
+import { MineNito } from "./components/MineNito.js";
 import { TrafficPanel } from "./components/TrafficPanel.js";
 import { HardForkPanel } from "./components/HardForkPanel.js";
 import { Footer } from "./components/Footer.js";
@@ -52,6 +53,8 @@ export function App() {
           <MiningPanel mining={mining.data} />
           <TrafficPanel peers={peers.data} />
         </div>
+
+        <MineNito network={s?.network ?? null} />
 
       </main>
       <Footer version={version.data} />

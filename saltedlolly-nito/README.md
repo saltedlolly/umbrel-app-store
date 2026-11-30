@@ -35,6 +35,7 @@ The dashboard opens without Umbrel's login, because it only shows information: i
 - **Network hashrate:** how much mining power the whole network has.
 - **Who found the blocks:** which pools and miners found the last day's blocks.
 - **Your node's traffic:** how fast your node is uploading and downloading, and the totals since it started.
+- **Mine Nito:** how to start mining Nito at [Nito Tools Mining](https://mining.nito.tools), with the pool's connection details (mainnet only).
 - **Time ranges:** most charts can show the last hour, 24 hours, 7 days or 30 days.
 - Light and dark themes, with a picker at the top right.
 
@@ -50,6 +51,17 @@ Your node connects out to other nodes on its own, but other nodes can only conne
 2. In your router's settings, find *Port forwarding* and forward TCP port `8820` to that address, port `8820`.
 
 Every router is different: search for your router's model and "port forwarding" for exact steps. Only do this if you're comfortable with your Umbrel accepting connections from the internet on this port. Only the Nito node listens on it.
+
+## Mine Nito
+
+Running a node keeps a copy of the chain and passes blocks on. Mining is what finds new blocks and secures the network. Mine Nito today with any Bitcoin (SHA-256) miner: point it at [Nito Tools Mining](https://mining.nito.tools), a pool and solo mining service run by the author of this app.
+
+- **Pool:** mine together and get paid for every block the pool finds, with payouts every hour. `stratum+tcp://pool.nito.tools:2222`
+- **Solo:** keep the whole block reward when your miner finds a block. `stratum+tcp://solo.nito.tools:3333`
+- **Username:** your Nito address (starting `nito1q` or `nito1p`), a dot and a worker name, e.g. `nito1q….rig1`. **Password:** `x`.
+- 1% fee, and no account or sign-up: rewards are paid straight to your address.
+
+New to mining? The [getting started guide](https://mining.nito.tools/#pool/start) explains which miner to get and how to set it up. Once you're mining, the [mining dashboard](https://mining.nito.tools/#pool/mining) shows your miners' hashrate, shares and earnings.
 
 ## Your data and backups
 
