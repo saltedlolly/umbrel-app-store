@@ -51,7 +51,8 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data:/data
       # Mount the Umbrel network storage root (read-only) so we can discover shares
-      - ${UMBREL_ROOT}/network:/umbrel-network:ro
+      # rslave: see shares mounted after this container starts (see abs-share-watcher)
+      - ${UMBREL_ROOT}/network:/umbrel-network:ro,rslave
     networks:
       - default
       - docker-proxy
@@ -72,8 +73,11 @@ services:
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data:/data
-      # Same path as Audiobookshelf uses, so library folder paths match
-      - ${UMBREL_ROOT}/network:/media/network:ro
+      # Same path as Audiobookshelf uses, so library folder paths match.
+      # rslave: umbrelOS mounts network shares after this container starts
+      # (at boot, and when a NAS reconnects). Without it the container only
+      # sees the empty folders and can't watch anything until it restarts.
+      - ${UMBREL_ROOT}/network:/media/network:ro,rslave
 
   # Background service that manages starting Audiobookshelf. At launch, it runs abs-network-share-waiter-checker  
   # repeatedly which checks all required networkshares are accessible and starts abs-server only once they are.
