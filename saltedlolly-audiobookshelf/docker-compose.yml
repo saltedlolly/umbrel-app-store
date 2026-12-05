@@ -39,7 +39,7 @@ services:
   # Lightweight UI service for managing and monitoring required network shares selection
   # Accessible via app_proxy on port 23378 (or via Umbreldashboard icon)
   abs-network-shares-config-tool:
-    image: ghcr.io/saltedlolly/abs-network-shares-config-tool@sha256:c81b98bc94ae23728eb7fd2c59c4634b1e4f8b0189ce103b0372466553ad2589
+    image: ghcr.io/saltedlolly/abs-network-shares-config-tool@sha256:426a1c2c8779d68ffbc43bd28a944e0ea424d9625fe198da1901d580c4936c6d
     container_name: saltedlolly-audiobookshelf_abs-network-shares-config-tool_1
     hostname: saltedlolly-audiobookshelf_abs-network-shares-config-tool_1
     init: true
@@ -82,7 +82,7 @@ services:
   # Background service that manages starting Audiobookshelf. At launch, it runs abs-network-share-waiter-checker  
   # repeatedly which checks all required networkshares are accessible and starts abs-server only once they are.
   abs-manager:
-    image: ghcr.io/saltedlolly/abs-manager@sha256:dc396893062342502a0d78576c409f90d0ccb83c4710eedf6615cf3072d68f34
+    image: ghcr.io/saltedlolly/abs-manager@sha256:6c0bc6ab72a7d1d42de3378f8c984b4c92e76856ac3f5064a7d94656c5cd59ac
     container_name: saltedlolly-audiobookshelf_abs-manager_1
     restart: unless-stopped
     environment:
