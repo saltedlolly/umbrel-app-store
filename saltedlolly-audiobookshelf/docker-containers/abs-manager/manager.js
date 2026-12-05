@@ -341,7 +341,8 @@ async function launchChecker() {
     HostConfig: {
       Binds: [
         `${process.env.APP_DATA_DIR}/data:/data`,
-        `${process.env.UMBREL_ROOT}/network:/umbrel-network:ro`
+        // rslave: shares mounted or remounted later (a NAS reconnecting) appear here too
+        `${process.env.UMBREL_ROOT}/network:/umbrel-network:ro,rslave`
       ],
       Init: true,
       NetworkMode: networkMode
@@ -379,7 +380,8 @@ async function ensureAbsServer() {
         `${process.env.APP_DATA_DIR}/data/metadata:/home/node/metadata`,
         `${process.env.UMBREL_ROOT}/home/Audiobookshelf/Audiobooks:/audiobooks`,
         `${process.env.UMBREL_ROOT}/home/Audiobookshelf/Podcasts:/podcasts`,
-        `${process.env.UMBREL_ROOT}/network:/media/network`
+        // rslave: shares mounted or remounted later (a NAS reconnecting) appear here too
+        `${process.env.UMBREL_ROOT}/network:/media/network:rslave`
       ],
       PortBindings: { '80/tcp': [{ HostPort: '13378' }] },
       RestartPolicy: { Name: 'on-failure' },
