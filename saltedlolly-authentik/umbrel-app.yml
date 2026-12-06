@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-authentik
 category: networking
 name: Authentik
-version: "2026.8.7"
+version: "2026.11.0"
 tagline: One login for your self-hosted apps, for you and everyone you share them with
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested. Please don't use it yet. Check back soon.
@@ -39,41 +39,46 @@ description: >-
 
   ⚠️ Uninstalling this app deletes all its data, including your users and settings. Back it up before uninstalling.
 releaseNotes: >-
-  ## 2026.8.7
+  ## 2026.11.0
 
-  - Automated update: Authentik 2026.8.7
+  - Automated update: Authentik 2026.11.0
 
 
   --- goauthentik/authentik upstream release notes (auto-updated) ---
 
 
-  goauthentik/authentik 2026.8.7
+  goauthentik/authentik 2026.11.0
 
-    See https://docs.goauthentik.io/releases/2026.8#fixed-in-202687
+    See https://docs.goauthentik.io/docs/releases/2026.11
+
 
     What's Changed
-    - core: exclude the edited object from unique attribute checks (cherry-pick #27693 to version-2026.8) (#27700)
-    - flows: keep next on the access denied page's cancel link (cherry-pick #27364 to version-2026.8) (#27698)
-    - lib/sync/outgoing: report conflicting objects instead of failing sync (cherry-pick #27287 to version-2026.8) (#27348)
-    - outposts, internal/outpost: keep the web path when outposts connect to authentik (cherry-pick #27290 to version-2026.8) (#27347)
-    - outposts/proxy: honor X-Forwarded-Host in envoy forward auth (cherry-pick #26888 to version-2026.8) (#27351)
-    - packages/django-dramatiq-postgres: reconcile pending tasks during continuous notifications (cherry-pick #26152 to version-2026.8) (#27999)
-    - root: bump cargo deps (2026.8) (#27996)
-    - security: automated internal backport of patch 1812-notification-webhook-response.sec.patch to authentik-2026.8 (#28122)
-    - security: automated internal backport of patch 1819-forward-auth-allowlist.sec.patch to authentik-2026.8 (#28123)
-    - security: automated internal backport of patch 1885-kubeconfig-validation.sec.patch to authentik-2026.8 (#28124)
-    - security: automated internal backport of patch `1987-nginx-forward-auth-path-normalisation.sec.patch` to authentik-2026.8 (#28125)
-    - security: automated internal backport of patch 2044-jwt-federation-user-matching.sec.patch to authentik-2026.8 (#28126)
-    - security: automated internal backport of patch 2119-saml-inflate-size-limit.sec.patch to authentik-2026.8 (#28127)
-    - security: automated internal backport of patch 2243-event-email-preview.sec.patch to authentik-2026.8 (#28128)
-    - security: automated internal backport of patch 2244-notification-hyperlink-scheme.sec.patch to authentik-2026.8 (#28129)
-    - security: automated internal backport of patch 2293-request-smuggling.sec.patch to authentik-2026.8 (#28130)
-    - security: automated internal backport of patch 2349-sms-override.sec.patch to authentik-2026.8 (#28131)
-    - security: automated internal backport of patch 3017-policy-engine-fail-open.sec.patch to authentik-2026.8 (#28132)
-    - web/flow: fix SessionEnd not using brand title (cherry-pick #27636 to version-2026.8) (#27995)
-    - web: share one brand CSS style sheet across elements (cherry-pick #27362 to version-2026.8) (#27454)
+    * website/docs: add cnpg doc (cherry-pick #27060 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28271
+    * website/docs: update wording on providers and sources (cherry-pick #27614 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28273
+    * website/docs: agent updates (cherry-pick #28257 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28274
+    * website/docs: improve radius provider docs (cherry-pick #25976 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28324
+    * tests/e2e: don't download browser extension with selenium (cherry-pick #28223 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28277
+    * providers/oauth2: return invalid_dpop_proof for invalid DPoP proofs (cherry-pick #28225 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28326
+    * core: optimize deletion of expired objects (cherry-pick #28174 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28330
+    * root: fix `AUTHENTIK_POSTGRESQL__DEFAULT_SCHEMA` (cherry-pick #28332 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28354
+    * web: forward the ?locale= override to API requests (cherry-pick #28339 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28343
+    * core: bump lxml from 6.1.3 to 6.2.1 (cherry-pick #28305 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28337
+    * web/flows/sfe: send the challenge component when submitting (cherry-pick #27559 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28380
+    * providers/oauth2: revoke refresh token families on reuse and hash tokens at rest (cherry-pick #27750 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28407
+    * stages/authenticator_validate: reject malformed WebAuthn assertions as an invalid device (cherry-pick #27479 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28393
+    * providers/oauth2: reject refresh tokens of inactive users (cherry-pick #28351 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28409
+    * providers/saml: skip empty authorization flows for saml providers (cherry-pick #25417 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28390
+    * outposts/ldap: do not cache binds with missing or non-positive session TTL (cherry-pick #28191 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28327
+    * root: bump django to 5.2.20 (cherry-pick #28408 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28411
+    * web/brands: continue TLS reload after failed certificate (cherry-pick #26440 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28413
+    * web/bug/command-palette-linux: Make Ctrl-Shifts-K work on Linux and Windows (cherry-pick #28424 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28435
+    * translate: Updates for project authentik and language uk_UA (cherry-pick #28427 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28455
+    * core, web: update translations (cherry-pick #28428 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28454
+    * web/admin: re-dashboard-ening (cherry-pick #26506 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28467
+    * website/docs: 2026.11.0 Changelog, API diff (cherry-pick #28465 to version-2026.11) by @authentik-cherry-pick[bot] in https://github.com/goauthentik/authentik/pull/28468
 
-    **Full Changelog**: https://github.com/goauthentik/authentik/compare/version/2026.8.6...version/2026.8.7
+
+    **Full Changelog**: https://github.com/goauthentik/authentik/compare/version/2026.11.0-rc3...version/2026.11.0
 
 
   See the full release history: https://github.com/goauthentik/authentik/releases
