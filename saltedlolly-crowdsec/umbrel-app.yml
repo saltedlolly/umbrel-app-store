@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-crowdsec
 category: networking
 name: CrowdSec
-version: "v1.8.2.17"
+version: "v1.8.2.18"
 tagline: Crowd-sourced intrusion detection and IP banning for your self-hosted apps
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -35,6 +35,10 @@ description: >-
 
   ⚠️ Uninstalling this app deletes its persistent app data, including your ban history and dashboard account. Back it up before uninstalling.
 releaseNotes: >-
+  ## v1.8.2.18
+
+  - Browsing Audiobookshelf no longer gets you banned when some books have no cover. CrowdSec now ignores Audiobookshelf's 'not found' replies for missing covers and author photos; every other request is still checked.
+
   ## v1.8.2.17
 
   - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.12.1
