@@ -48,9 +48,13 @@ CrowdSec's generic rules ban visitors that look like bots, such as a burst of re
 
 If you notice a real user being banned, first lift the ban: open the CrowdSec dashboard, go to **Decisions**, and remove it. Then add a whitelist so it doesn't happen again. A whitelist tells CrowdSec's **log-based** rules to ignore matching requests. The web application firewall and the community blocklist still check every request, so a whitelist only stops the "looks like a bot" detection for that traffic.
 
+### Built in: Audiobookshelf books without a cover
+
+Audiobookshelf answers "not found" (404) when a book has no cover or an author has no photo. Its apps ask for the picture of every book on screen, so browsing a library with a few coverless books can look like a scan and get your whole home connection banned. The app ignores these picture requests for you, on any domain. Every other request still counts, so you don't need to do anything for this.
+
 ### Example: Audiobookshelf
 
-This ignores Audiobookshelf's app API calls (`/api/...`) on your Audiobookshelf domain, while its login page stays protected against password guessing.
+This goes further than the built-in rule: it ignores all of Audiobookshelf's app API calls (`/api/...`) on your Audiobookshelf domain, while its login page stays protected against password guessing.
 
 1. SSH into your Umbrel (`ssh umbrel@umbrel.local`).
 2. Create the whitelist file, replacing `abs.example.com` with the domain you use for Audiobookshelf in NPMplus:
@@ -69,7 +73,7 @@ This ignores Audiobookshelf's app API calls (`/api/...`) on your Audiobookshelf 
 3. Restart CrowdSec so it loads the file: `sudo docker restart saltedlolly-crowdsec_crowdsec_1`
 4. Check it loaded: `sudo docker exec saltedlolly-crowdsec_crowdsec_1 cscli parsers list | grep audiobookshelf` should show it as `enabled,local`.
 
-The file lives in CrowdSec's own config folder, so it survives app updates; the app never changes it. To adapt this for another app, change the domain and the path. Useful fields include `evt.Meta.target_fqdn` (the domain), `evt.Meta.http_path`, `evt.Meta.http_user_agent` and `evt.Meta.source_ip`. See CrowdSec's [whitelist documentation](https://docs.crowdsec.net/docs/next/log_processor/whitelist/intro) for more options.
+The file lives in CrowdSec's own config folder, so it survives app updates; the app never changes it. That also means it won't follow a change of domain: if you move Audiobookshelf to a new domain, update the file and restart CrowdSec. To adapt this for another app, change the domain and the path. Useful fields include `evt.Meta.target_fqdn` (the domain), `evt.Meta.http_path`, `evt.Meta.http_user_agent` and `evt.Meta.source_ip`. See CrowdSec's [whitelist documentation](https://docs.crowdsec.net/docs/next/log_processor/whitelist/intro) for more options.
 
 ## Persistence
 

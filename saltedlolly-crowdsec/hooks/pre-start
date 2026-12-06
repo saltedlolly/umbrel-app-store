@@ -35,3 +35,23 @@ listen_port: 4242
 labels:
   type: syslog
 EOF
+
+# Audiobookshelf answers 404 when a book has no cover or an author has no
+# photo. Its apps (AudioBooth, ShelfPlayer, the web player) ask for the
+# picture of every book on screen, so browsing a library with a few
+# coverless books makes a burst of 404s that crowdsecurity/http-probing
+# reads as a scan, banning the listener's whole home connection (and the
+# ban's own 403s then trigger http-generic-403-bf). Ignore only these
+# picture 404s, on any domain and with or without the /audiobookshelf
+# path prefix; every other request still counts.
+PARSER_DIR="${APP_DATA_DIR}/data/crowdsec/config/parsers/s02-enrich"
+mkdir -p "$PARSER_DIR"
+cat > "${PARSER_DIR}/umbrel-audiobookshelf-missing-pictures.yaml" <<'EOF'
+# Managed by the Umbrel CrowdSec app - changes are overwritten on start
+name: saltedlolly/audiobookshelf-missing-pictures
+description: "Ignore Audiobookshelf's 404 for a book with no cover or an author with no photo"
+whitelist:
+  reason: "Audiobookshelf: no cover or author photo (normal 404)"
+  expression:
+    - evt.Meta.http_status == '404' && evt.Meta.http_path matches '^(/audiobookshelf)?/api/(items/[0-9a-fA-F-]{36}/cover|authors/[0-9a-fA-F-]{36}/image)([?].*)?$'
+EOF
