@@ -13,7 +13,7 @@ services:
   # below (that image is meant to be generically useful outside Umbrel
   # too, so it doesn't carry any Umbrel-specific dashboard code).
   nito:
-    image: ghcr.io/nito-tools/nito-docker:v4.1.0-1@sha256:d98042fef4e1f7572eb12a02586b48ef46efbb0d44ad8dfd53075bb603d6d4f9
+    image: ghcr.io/nito-tools/nito-docker:v4.1.0-2@sha256:380e313ce843212f19f64013aca09055dcf33b17b00cd22dc23c97343d56b337
     container_name: saltedlolly-nito_nito_1
     hostname: saltedlolly-nito_nito_1
     init: true
@@ -76,7 +76,7 @@ services:
       - NITO_RPC_USER=${APP_SALTEDLOLLY_NITO_RPC_USER}
       - NITO_RPC_PASSWORD=${APP_SALTEDLOLLY_NITO_RPC_PASSWORD}
       # Shown in the dashboard's footer; set by nito-build.sh on each release
-      - APP_VERSION=v4.1.0.1
+      - APP_VERSION=v4.1.0.2
     volumes:
       # The dashboard's own saved history (mempool and network traffic for
       # the last 30 days), so the charts survive restarts and updates
