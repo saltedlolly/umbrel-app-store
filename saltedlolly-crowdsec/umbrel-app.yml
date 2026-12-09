@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-crowdsec
 category: networking
 name: CrowdSec
-version: "v1.8.2.18"
+version: "v1.8.3"
 tagline: Crowd-sourced intrusion detection and IP banning for your self-hosted apps
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -35,130 +35,57 @@ description: >-
 
   ⚠️ Uninstalling this app deletes its persistent app data, including your ban history and dashboard account. Back it up before uninstalling.
 releaseNotes: >-
-  ## v1.8.2.18
+  ## v1.8.3
 
-  - Browsing Audiobookshelf no longer gets you banned when some books have no cover. CrowdSec now ignores Audiobookshelf's 'not found' replies for missing covers and author photos; every other request is still checked.
-
-  ## v1.8.2.17
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.12.1
-
-  ## v1.8.2.16
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.14
-
-  ## v1.8.2.15
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.13
-
-  ## v1.8.2.14
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.12
-
-  ## v1.8.2.13
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.11
-
-  ## v1.8.2.12
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.10
-
-  ## v1.8.2.11
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.9
-
-  ## v1.8.2.10
-
-  - You no longer need to sign in to Umbrel as well as to the dashboard: the dashboard's own login is all you need.
-
-  ## v1.8.2.9
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.8
-
-  ## v1.8.2.8
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.7
-
-  ## v1.8.2.7
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.6
-
-  ## v1.8.2.6
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.5
-
-  ## v1.8.2.5
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.4
-
-  ## v1.8.2.4
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.3
-
-  ## v1.8.2.3
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.11.2
-
-  ## v1.8.2.2
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.10.13
-
-  ## v1.8.2.1
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.10.12
-
-  ## v1.8.2
-
-  - Automated update: crowdsec 1.8.2, crowdsec-web-ui 2026.10.11
+  - Automated update: crowdsec 1.8.3, crowdsec-web-ui 2026.12.2
 
 
   --- crowdsecurity/crowdsec upstream release notes (auto-updated) ---
 
 
-  crowdsecurity/crowdsec v1.8.2
+  crowdsecurity/crowdsec v1.8.3
 
-    # Version 1.8.2
+    Version 1.8.3
 
-    * Brings [custom JS fingerprinting capabilities](https://docs.crowdsec.net/docs/next/appsec/bot_detection/custom_js/) to the bot detection feature, allowing both users and us to distribute detection rules directly via the hub.
-    * Brings [rate limiting feature](https://docs.crowdsec.net/docs/next/appsec/rate_limiting/) to the WAF.
-    * Brings performance improvements to the Security Engine, optimizing both memory copy behaviors and relying on static analysis to avoid processing unnecessary regular expressions.
-    * Brings performance improvements to the WAF, optimizing out-of-band rules processing.
-    * Brings performance improvements to the Bot Detection, optimizing memory usage.
+     * Brings the possibility [to customize the Bot Challenge page](https://docs.crowdsec.net/docs/appsec/bot_detection/custom_page/)
 
     New Features & Major improvements
 
-    * [WAF] Add RateLimiting feature (#4721) @blotus
-    * [bot-detection] Add custom JS fingerprinting capabilities (#4657) @buixor
-    * [bot-detection] Add cscli bot subcommand (#4666) @blotus
-    * [WAF] Improve out-of-band rules performances (#4722) @blotus
-    * [Security Engine] Run postoverflows in a separate goroutine to avoid blocking on slow enrichments (#4672) @blotus
-    * [bot-detection] Improve memory usage (#4674) @blotus
-    * [Security Engine] Various performance improvements to regular expression processing (#4736) (#4731) (#4729) @blotus @buixor
+    * [Bot-Detection] MatchKnownBot: add support for ASN (#4828) @blotus, @sabban
+    * [WAF] Add support for decompressing request bodies (#4796) @blotus
+
+    Security Fixes
+
+     * This release also fixes 2 bypasses in the WAF, and a potential authentication bypass in the HTTP datasource.
 
     Improvements
 
-    * Add `cs_features` metric (#4770) @blotus
-    * bot detection: add an option to set SameSite=None + Partitioned flag on cookie (#4764) @blotus
-    * exprhelpers: add GetDecisionsSinceCountByScenario (#4756) @tommy-ng0
-    * lapi: optionally limit concurrent decision stream requests (#4747) @tommy-ng0
-    * exprhelpers: LookupHost goes through the DNS cache (#4741) @twiesing
-    * metrics: add CAPI last pull timestamp and error counter (#4749) @NazarkinRoman
-    * prometheus: add kind label to cs_alerts (#4742) @blotus
-    * lapi: make decisions stream page size configurable (#4733) @tommy-ng0
-    * Fix ValidateChallengeResponse (#4737) @buixor
-    * bot-detection: add new FlagSubmission() helper (#4727) @blotus
-    * appsec: add an optional category to the request score (#4715) @buixor
-    * apiserver: reload the TLS server certificate when its files change (#4709) @ohartwig
-    * fix image link (#4702) @buixor
-    * waf: add SkipProcessing() helper (#4667) @blotus
-    * [bot-detection] drop the URI from the cookie (#4656) @buixor
+    * exprhelpers: optional scenario argument for GetDecisionsCount, GetActiveDecisionsCount and GetActiveDecisionsTimeLeft (#4791) @tommy-ng0
+    * [WAF] Make argument limits breach a droppable error (#4874) @blotus
+    * Serve metrics on a dedicated mux and make pprof opt-in (#4802) @p-w
 
     Bug Fixes
 
-    * acquisition/file: don't send half-written lines, or skip the lines after them (#4678) @n1koo, @blotus, @claude
-    * fix(cscli): display human-readable timestamps in local time (#4759) @sep2
+    * [WAF] Do not double count query string args (#4834) @blotus
+    * version released trigger (#4787) @sabban
+    * windows: load mmdb file in memory (#4879) @blotus
+    * apiserver: accept a bouncer whose auto-created row a concurrent request inserted (#4775) @somaz94
+    * victorialogs: fix ending in \n auto rejected by parser issue (#4831) @IlayWolfson
+    * apic: keep the push and metrics schedule when the token is dropped (#4862) @sabban
+    * cscli-detect: handle debian httpd alias for apache2 (#4873) @blotus
+    * alertcontext: do not panic when a context expression returns nil (#4855) @Dukotah, @claude
+    * crowdsec: don't start pprof with -t (#4865) @sabban, @claude
+    * docker: fix log stream leak on long lines (#4826) @blotus
+    * packaging: detect api.server.enable: false in postinst (#4818) @sabban, @claude
+    * syslog log_media: only add log hook once (#4819) @blotus
+    * api-client: only use api.client.tls config for LP->LAPI communications (#4823) @blotus
+    * tls: do not load system CA for auth (#4821) @blotus
+    * fix parsing of noncompliant RFC3339 timestamps using a space separator (#4810) @gilbsgilbs
+    * pipeline: don't preallocate bucket queues (#4800) @AdzerKI
+    * [docker] Move final stage to trixie also (#4804) @albundy83
+    * have less characters in the hub test socket name (#4785) @sabban
 
-    … (truncated) Full release notes: https://github.com/crowdsecurity/crowdsec/releases/tag/v1.8.2
+    … (truncated) Full release notes: https://github.com/crowdsecurity/crowdsec/releases/tag/v1.8.3
 
 
   See the full release history: https://github.com/crowdsecurity/crowdsec/releases
