@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-changedetection
 category: automation
 name: changedetection.io
-version: "0.71.1"
+version: "0.71.2"
 tagline: Monitor any website for changes and get notified
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -23,58 +23,58 @@ description: >-
 
   All watches, settings, and page-snapshot history are stored under this app's persistent data directory and survive restarts and updates. Uninstalling this app deletes them - back up first if you want to keep your watch list.
 releaseNotes: >-
-  ## 0.71.1
+  ## 0.71.2
 
-  - Update changedetection.io to upstream release 0.71.1.
+  - Update changedetection.io to upstream release 0.71.2.
 
 
   --- dgtlmoon/changedetection.io upstream release notes (auto-updated) ---
 
 
-  dgtlmoon/changedetection.io 0.71.1
+  dgtlmoon/changedetection.io 0.71.2
 
-    Upgrade notes
+    What's Changed
+    * Notifications - Sender's log kept for delivered sends, without passwords and tokens; Job ID on each notification by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4849
+    * Tests - Notification queue: flaky test_pause_all_sending_edit_and_send_now, the application's runner took the "Send now" notification first by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4852
+    * RSS - Item titles use the watch's label, not always its URL by @kris-anderson in https://github.com/dgtlmoon/changedetection.io/pull/4850
+    * API Docs - Link back to changedetection.io and the tutorials. by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4853
+    * Translations - German: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4854
+    * Translations - Japanese: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4856
+    * Translations - Korean: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4857
+    * Translations - French: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4859
+    * Translations - Chinese (Simplified and Traditional): fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4858
+    * Translations - The "Watch" button has its own translation, separate from the noun "Watch" by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4860
+    * API - an unknown boolean query parameter is a 400, not a 500 by @qianeric-backup in https://github.com/dgtlmoon/changedetection.io/pull/4851
+    * Restock - Price parsing: dotted thousands ("1.299.000"), Indian grouping ("1,29,900") and dotted currency abbreviations ("Rs. 1299") by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4864
+    * Security - The private address limit now holds at connection time (DNS rebinding, notification redirects) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4865
+    * Security - A proxy or browser added in Settings may not be at a private address by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4867
+    * UI - Watch list: optional Status column (off by default) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4871
+    * UI - Minimized sidebar: icons centred, a slimmer rail, counts capped at 999+ by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4870
+    * Security - Restock price graph: the tooltip shows the page's currency as text, not as markup by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4872
+    * Security - HTML notifications: the page's title and the AI summary are text in the body, not markup by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4873
+    * Watch list - Add a "None" filter for the watches that are in no group by @cookieguru in https://github.com/dgtlmoon/changedetection.io/pull/4868
+    * Security - A watch's favicon is served sandboxed, so an SVG one can't run script by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4876
+    * Watch URL - ftp:// is no longer in the default list of allowed schemes by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4874
+    * Security - Plain HTTP fetcher: a watch's Authorization, Cookie and API key headers are not sent to another site when its URL redirects there by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4877
+    * UI - Skins: a YAML file of colours and sizes can restyle the interface (off by default) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4869
+    * Security - Browser Steps: errors are sent as text, a watch that is not there is refused first by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4875
+    * UI - Skins: more of the interface can be restyled by a skin, and the top menu has one text size by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4878
+    * UI - Skins: a skin from an installed package can bring a stylesheet of its own by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4880
+    * UI - Skins: the layout switches that were styles only move out to the skin's own stylesheet by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4881
+    * UI - The watch list and the top menu no longer move as the page finishes loading by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4882
+    * UI - The watch list's Status column is on by default by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4883
+    * UI - Valid HTML on the main pages: escaped field labels, one alt per image, unique ids by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4886
+    * i18n: add Arabic (ar) translation by @moamen-ui in https://github.com/dgtlmoon/changedetection.io/pull/4885
+    * UI - Right-to-left pages: direction follows the language, with a "Text direction" setting by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4887
+    * UI - Pin a monitor to the top of the watch list, optionally new ones until their first check by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4888
+    * Security - Login flood protection: wait 10 seconds after a few wrong passwords from the same address by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4894
+    * UI - RTL follow-ups: watch name fade, notification URLs, Arabic type, start alignment by @moamen-ui in https://github.com/dgtlmoon/changedetection.io/pull/4895
+    * chore: remove outdated Ruff pre-commit hooks by @NginxL in https://github.com/dgtlmoon/changedetection.io/pull/4904
+    * Notifications - Restock/price monitors show the old line then the new line, diff mode is set by the processor by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4903
+    * Notifications: keep diff colors in Pushover messages by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4905
+    * API - search with an unknown tag name returns no results, not a 500 by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4919
 
-    - **Everyone is signed out once after upgrading.** Logins are now tied to the current password, and cookies from earlier versions don't carry that link. Just log in again. To keep existing browsers logged in across the upgrade, set `KEEP_OLD_SESSIONS=true` (off by default); it lasts until the password is next changed or removed (#4771, #4780).
-    - **Notifications now go through a file queue with retries.** Failed sends are retried and then kept under Settings > Notifications, with a failed count in the menu. To go back to the plain send-once behaviour, set `NOTIFICATION_QUEUE_HANDLER=minimum` (#4838).
-    - **The notification debug log is gone.** Its address redirects to the new notification activity page, and a watch's "Notification error" links straight to that watch's entries there (#4845).
-    - **Some watches in groups may now show an error instead of checking quietly.** Fix the group and the watch checks again:
-      - A watch in several groups that set a different fetch method, proxy or recheck time is an error; group order no longer decides (#4837).
-      - A group whose fetch method or proxy no longer exists stops the check with a message naming the group. Before, the check silently ran on the basic fetcher or another proxy (#4812).
-    - **Error alerts now follow a watch's groups.** A watch notified only through its group now gets alerts for a missing filter or a failed browser step, where before it got none. Use the new "Where to send errors?" setting to send them all to one place (#4810).
-
-    The group errors only affect installs already using the new group fetch/proxy/recheck settings from this same release, so in practice that item matters mostly to people who were running master or a dev build. If you want the block shorter, that's the one to cut.
-
-
-    Highlights
-
-    Groups do a lot more
-    - **A group can set the fetch method and proxy for its watches** (#4784), and the **recheck time and time schedule** (#4788).
-    - **Groups can send their own notification** as well as, or instead of, the watch's (#4778).
-    - If a watch's groups disagree on these settings, or a group's fetch method or proxy has been removed, the watch shows an error instead of quietly falling back (#4837, #4812).
-    - New **group chips field** with suggestions as you type, on the watch edit page, in the add-watch form and in the watch list "Group" dialog (#4789, #4794, #4804).
-    - **Filter the watch list by several groups at once** (any / all), and the filter is remembered (#4831).
-
-    Notifications
-    - **Notifications are now queued to disk with retries**, with Queued / Failed / Sent pages, a failed count in the menu and a monitoring API (#4838).
-    - **"Where to send errors?" setting**, and error alerts follow the watch's groups (#4810).
-    - **Slack**: removed / changed / added lines are marked with a coloured emoji (#4763).
-
-    Watch list
-    - **Live rows**: groups, title, stock and price update without a reload (#4803, #4791).
-    - **Export selected watches as a streaming CSV report** (#4479).
-    - **Filter by the browser a watch is fetched with** (#4836).
-    - "Deals" is listed by discount, biggest first (#4835).
-    - Recheck on a selection skips watches already queued or being checked (#4781).
-
-    Browser Steps and fetching
-    - **Browser Steps can be moved up and down to reorder them** (#4756).
-    - **Puppeteer full-page screenshots are captured in off-viewport chunks** with the page's scripts paused (#4739, #4779).
-
-    Security
-    - **This release fixes 10 security advisories**: regex time limits (data extraction, conditions), linear-time RSS CDATA handling, login checks on Socket.IO events, login required for screenshot / favicon / selector data with `SALTED_PASS`, constant-time password and API key checks, SameSite cookies, and safe XML for XLSX import (#4771–#4776, #4787).
-
-    … (truncated) Full release notes: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.1
+    … (truncated) Full release notes: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.2
 
 
   See the full release history: https://github.com/dgtlmoon/changedetection.io/releases
