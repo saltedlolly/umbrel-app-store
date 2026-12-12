@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: saltedlolly-readmeabook
 category: media
 name: ReadMeABook
-version: "v1.3.0"
+version: "v1.4.0"
 tagline: Request and automatically download audiobooks
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -35,58 +35,58 @@ description: >-
 
   Icon artwork is sourced from https://github.com/selfhst/icons and used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). It has been adapted with additional internal spacing for UmbrelOS. Application names and logos remain the property of their respective owners.
 releaseNotes: >-
-  ## v1.3.0
+  ## v1.4.0
 
-  - Automated update: bump ReadMeABook to v1.3.0
+  - Automated update: bump ReadMeABook to v1.4.0
 
 
   --- kikootwo/ReadMeABook upstream release notes (auto-updated) ---
 
 
-  kikootwo/ReadMeABook v1.3.0
+  kikootwo/ReadMeABook v1.4.0
 
-    🎉  Release v1.3.0
+    🎉  Release v1.4.0
 
 
     > **Before you update:**
     >
-    > - **Sign in once after updating.** The new sign-in limits remember browsers that have signed in with the password since the update, and such a browser can still sign in while its account is at its limit.
-    > - **Behind a reverse proxy,** make sure it passes the client address (`X-Forwarded-For`), or all visitors share one address limit.
-    > - **Scripts that call the sign-in endpoints** must send `Content-Type: application/json`.
-    > - **Scripts that read job payloads or stored download links** from the request detail, request list or recent-requests responses will no longer find them.
-    > - **Nothing changes for file placement or metadata until you pick a new option,** and the Explicit mark is off until you turn it on.
+    > - **The Discord bot is off until you turn it on.** If you do, give it a Discord application made only for RMAB, with Public Bot off: when it connects it replaces that application's commands in your server, so commands another tool registered there are removed.
+    > - **Approving with API tokens is off by default** and needs both the new switch in Settings > API and a token created for that purpose. Existing tokens are unchanged.
+    > - **Plex libraries must use the Audnexus agent.** RMAB links a finished request to a Plex item only by the Audible ID that agent adds; with another agent (such as Personal Media) requests stay at Downloaded. A full library scan now logs a warning with the number of items that have no Audible ID.
+    > - **Watched series and authors may request volumes that were hidden before.** Volumes of one series that were wrongly merged into one book are now kept apart, so a watched series or author can pick up the volumes that had gone missing.
+    > - **Scripts that create requests through the API:** the book's title, author and cover now come from Audible. The values you send fill only what Audible leaves empty, and a cover you send is used only if it is an Audible image.
+    > - **Prowlarr installs:** Test and save now refuse an indexer URL that is not http(s) or that contains `?` or `#`; if your saved URL has one, correct it before your next save. Every request to Prowlarr (search, the indexer list, Test Connection, statistics and RSS) now follows a redirect only on the configured server: the same host name and port, or from http to https on that host name on port 443. If the Prowlarr address in Settings redirects to another host name or port, change it to the address Prowlarr answers on. Finishing setup, and saving a new URL or API key, now contact the server before anything is saved.
+    > - **Audiobookshelf requester tags and auto-approve:** with tagging on, any user can press Request on a book already in the library. While auto-approve is on (the default), that gives them access to the book in Audiobookshelf at once. If access should need an admin, turn auto-approve off, for everyone or for that user.
+    > - **Before downgrading from 1.4.0,** approve or deny waiting access requests. After a downgrade (and after upgrading again), do not delete a former access request: it is then an ordinary request, and deleting it removes the book's files and its Audiobookshelf item for everyone.
+    > - **Downgrading to 1.3.0 while imports are queued** leaves them waiting until you upgrade again: on 1.3.0 their requests stay at Organizing files or Downloading 100%. Do not cancel or delete those requests there; upgrade again and they import.
+    > - **Let running imports finish before you update.** An import that the update cuts off starts again afterwards. The exception is an import for a book your library already holds: a library scan can mark its request Available first, and the import is then not run again. Its source files are kept, so run that import again.
+    > - **Installs behind a reverse proxy:** API responses, the Bulk Import scan's live results and the sign-in callback pages are now gzip-compressed for clients that accept it (other pages already were); downloads and cover images are not. A proxy that compresses (nginx `gzip`, Traefik `compress`, Caddy `encode`) leaves these responses as they are. A proxy that rewrites response bodies (nginx `sub_filter`) needs `proxy_set_header Accept-Encoding "";`. RMAB has no setting to switch this off: that takes an image built with `compress: false` in `next.config.ts`.
 
     **Features:**
-    - ✅ a Library page for everything in your library and everything requested
-       - https://github.com/kikootwo/ReadMeABook/issues/177
-       - https://github.com/kikootwo/ReadMeABook/pull/572
-       - https://github.com/kikootwo/ReadMeABook/pull/578
-       - linked from the header for every signed-in user: every book in your Plex or Audiobookshelf library and every audiobook requested through RMAB, each book once, as a cover grid with search, filters for status, source and requester, sort and group by author. Books on the way update live.
-       - click a book for its details. Admins and the requester also see the error, the download size, the request history and the actions; everyone else sees the book and who asked for it.
-    - ✅ hard links and metadata.opf for Audiobookshelf imports
-       - https://github.com/kikootwo/ReadMeABook/issues/68
-       - https://github.com/kikootwo/ReadMeABook/pull/597
-       - in Audiobookshelf mode, Settings > Paths has a new Library files section. File placement: Copy (as before), Hard link (copy if not possible) or Hard link only (don't import if not possible). Metadata: Tags in the audio files (as before), OPF file (metadata.opf) or None. A hard link puts the book in your library without a second copy on disk, so the download keeps seeding from the same file. Ebooks still copy, and Plex mode is unchanged.
-       - with hard links the audio files are never changed: choose OPF file or None, and turn chapter merge off. When a book can't be linked, "Hard link (copy if not possible)" copies it and the Paths page shows the last book that was copied instead; "Hard link only" imports nothing and the request says why.
-       - one mount: hard links only work when the downloads folder and the media folder are on the same filesystem and reach RMAB through one mount, such as one `/data` volume holding both `/data/downloads` and `/data/media`. Two separate volumes, even on the same disk, can't be linked; neither can separate ZFS datasets, btrfs subvolumes or Unraid pools.
-       - caution: don't use Audiobookshelf's Embed Metadata on linked books. It writes into the shared file, so it changes the download too.
-       - in every mode, deleting a request now also removes a `metadata.opf` left alone in the book folder, as it already did for `cover.jpg`
-    - ✅ an admin adds a magnet link or a .torrent file to a request
-       - https://github.com/kikootwo/ReadMeABook/pull/596
-       - https://github.com/kikootwo/ReadMeABook/pull/290
-       - Thanks https://github.com/zpersichetti !
-       - Add Torrent in the admin request menu, on audiobook requests that are pending, awaiting search, awaiting release or failed, with qBittorrent, Transmission and Deluge. The download, import and notifications then run as usual.
-       - once it finishes, a torrent added this way seeds until you remove it in your client; cancelling the request while it is still downloading removes it. Admin sessions only: API tokens can't use it.
-    - ✅ select several requests in the admin table and approve, deny, cancel or delete them together
-       - https://github.com/kikootwo/ReadMeABook/issues/212
-       - https://github.com/kikootwo/ReadMeABook/pull/589
-       - a checkbox on each row and one in the header for the whole page. Each button shows how many selected requests it applies to, with a Stop button while it runs and a result that lists what was skipped and why.
-       - bulk delete never touches a book that is in your library or being imported. A deleted request comes back if a watched author or series, or a synced shelf, still lists it: remove that first, or cancel instead.
-    - ✅ choose the download client category
-       - https://github.com/kikootwo/ReadMeABook/issues/46
-       - https://github.com/kikootwo/ReadMeABook/pull/587
+    - ✅ an optional Discord bot: request books, approve requests and follow or cancel them from Discord
+       - https://github.com/kikootwo/ReadMeABook/pull/612
+       - https://github.com/kikootwo/ReadMeABook/pull/618
+       - https://github.com/kikootwo/ReadMeABook/pull/640
+       - https://github.com/kikootwo/ReadMeABook/pull/643
+       - https://github.com/kikootwo/ReadMeABook/pull/647
+       - https://github.com/kikootwo/ReadMeABook/pull/231
+       - Thanks https://github.com/NichCodes !
+       - set up in the new Settings > Discord tab: switch, bot token, server ID and optional channel and role IDs, with Test (which also gives the invite link) and Save. An admin links each person's Discord user ID on the Users page, and in Discord they act as that RMAB account. With the bot off RMAB never loads Discord code or contacts Discord.
+       - `/request` searches Audible for an audiobook or an ebook and requests the book you pick. An optional requester role limits who may use it; RMAB admins always may.
+       - a request made with `/request` gets a live card that follows its status, in the requester's DMs by default (or the request channel, or both: the new "Request cards" setting). If it needs approval and an admin channel is set, an approval message with Approve and Deny goes there, the admin role is pinged when set, and the requester gets a DM with the decision. Requests made on the web get no cards.
+       - `/status` lists your requests (an RMAB admin sees everyone's), with Cancel there and on each card, asking first as the web does. `/delete` is for RMAB admins only. Only the RMAB admin role can approve, deny or delete: a Discord role grants nothing.
+    - ✅ let admin API tokens approve requests
+       - https://github.com/kikootwo/ReadMeABook/pull/646
+       - https://github.com/kikootwo/ReadMeABook/pull/558
+       - Thanks https://github.com/NichCodes !
+       - off by default: turn on "Allow API tokens to approve requests" in Settings > API, then tick "Can approve requests" when you create a token for your own admin account. Such a token must expire within 90 days (30 or 90 days in the form), only approves (never denies), and stops working if its user is no longer an admin.
+       - turning the switch off stops every approval token at once; turning it on again restores the ones that have not expired
+    - ✅ filter audiobook search by title, author and narrator
+       - https://github.com/kikootwo/ReadMeABook/pull/651
+       - https://github.com/kikootwo/ReadMeABook/pull/633
+       - Thanks https://github.com/wulfftech !
 
-    … (truncated) Full release notes: https://github.com/kikootwo/ReadMeABook/releases/tag/v1.3.0
+    … (truncated) Full release notes: https://github.com/kikootwo/ReadMeABook/releases/tag/v1.4.0
 
 
   See the full release history: https://github.com/kikootwo/ReadMeABook/releases
