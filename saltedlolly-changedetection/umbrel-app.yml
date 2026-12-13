@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-changedetection
 category: automation
 name: changedetection.io
-version: "0.71.2"
+version: "0.71.3"
 tagline: Monitor any website for changes and get notified
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -23,58 +23,36 @@ description: >-
 
   All watches, settings, and page-snapshot history are stored under this app's persistent data directory and survive restarts and updates. Uninstalling this app deletes them - back up first if you want to keep your watch list.
 releaseNotes: >-
-  ## 0.71.2
+  ## 0.71.3
 
-  - Update changedetection.io to upstream release 0.71.2.
+  - Update changedetection.io to upstream release 0.71.3.
 
 
   --- dgtlmoon/changedetection.io upstream release notes (auto-updated) ---
 
 
-  dgtlmoon/changedetection.io 0.71.2
+  dgtlmoon/changedetection.io 0.71.3
 
     What's Changed
-    * Notifications - Sender's log kept for delivered sends, without passwords and tokens; Job ID on each notification by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4849
-    * Tests - Notification queue: flaky test_pause_all_sending_edit_and_send_now, the application's runner took the "Send now" notification first by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4852
-    * RSS - Item titles use the watch's label, not always its URL by @kris-anderson in https://github.com/dgtlmoon/changedetection.io/pull/4850
-    * API Docs - Link back to changedetection.io and the tutorials. by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4853
-    * Translations - German: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4854
-    * Translations - Japanese: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4856
-    * Translations - Korean: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4857
-    * Translations - French: fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4859
-    * Translations - Chinese (Simplified and Traditional): fill in the missing strings by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4858
-    * Translations - The "Watch" button has its own translation, separate from the noun "Watch" by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4860
-    * API - an unknown boolean query parameter is a 400, not a 500 by @qianeric-backup in https://github.com/dgtlmoon/changedetection.io/pull/4851
-    * Restock - Price parsing: dotted thousands ("1.299.000"), Indian grouping ("1,29,900") and dotted currency abbreviations ("Rs. 1299") by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4864
-    * Security - The private address limit now holds at connection time (DNS rebinding, notification redirects) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4865
-    * Security - A proxy or browser added in Settings may not be at a private address by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4867
-    * UI - Watch list: optional Status column (off by default) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4871
-    * UI - Minimized sidebar: icons centred, a slimmer rail, counts capped at 999+ by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4870
-    * Security - Restock price graph: the tooltip shows the page's currency as text, not as markup by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4872
-    * Security - HTML notifications: the page's title and the AI summary are text in the body, not markup by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4873
-    * Watch list - Add a "None" filter for the watches that are in no group by @cookieguru in https://github.com/dgtlmoon/changedetection.io/pull/4868
-    * Security - A watch's favicon is served sandboxed, so an SVG one can't run script by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4876
-    * Watch URL - ftp:// is no longer in the default list of allowed schemes by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4874
-    * Security - Plain HTTP fetcher: a watch's Authorization, Cookie and API key headers are not sent to another site when its URL redirects there by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4877
-    * UI - Skins: a YAML file of colours and sizes can restyle the interface (off by default) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4869
-    * Security - Browser Steps: errors are sent as text, a watch that is not there is refused first by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4875
-    * UI - Skins: more of the interface can be restyled by a skin, and the top menu has one text size by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4878
-    * UI - Skins: a skin from an installed package can bring a stylesheet of its own by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4880
-    * UI - Skins: the layout switches that were styles only move out to the skin's own stylesheet by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4881
-    * UI - The watch list and the top menu no longer move as the page finishes loading by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4882
-    * UI - The watch list's Status column is on by default by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4883
-    * UI - Valid HTML on the main pages: escaped field labels, one alt per image, unique ids by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4886
-    * i18n: add Arabic (ar) translation by @moamen-ui in https://github.com/dgtlmoon/changedetection.io/pull/4885
-    * UI - Right-to-left pages: direction follows the language, with a "Text direction" setting by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4887
-    * UI - Pin a monitor to the top of the watch list, optionally new ones until their first check by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4888
-    * Security - Login flood protection: wait 10 seconds after a few wrong passwords from the same address by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4894
-    * UI - RTL follow-ups: watch name fade, notification URLs, Arabic type, start alignment by @moamen-ui in https://github.com/dgtlmoon/changedetection.io/pull/4895
-    * chore: remove outdated Ruff pre-commit hooks by @NginxL in https://github.com/dgtlmoon/changedetection.io/pull/4904
-    * Notifications - Restock/price monitors show the old line then the new line, diff mode is set by the processor by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4903
-    * Notifications: keep diff colors in Pushover messages by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4905
-    * API - search with an unknown tag name returns no results, not a 500 by @Juupeee in https://github.com/dgtlmoon/changedetection.io/pull/4919
 
-    … (truncated) Full release notes: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.2
+    Mainly important security fixes and a couple of minor fixes from previous release
+
+    * UI - Edit page of a watch with a plugin processor: no more 500, and its settings show as saved by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4928
+    * Security - /static/plugin/ asked the filesystem about a filename before checking it, the name is now checked first (GHSA-w586-hcjq-33q6) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4934
+    * Security - RSS item bodies carried the watch's title and the page's own text unescaped, they are now HTML-escaped (GHSA-5j55-mrw9-6cw2) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4936
+    * Security - orjson had five unpatched CVEs with no fixed release, it is replaced with the meteorjson fork (GHSA-ww6m-vwhj-grj4) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4938
+    * Security - A restored backup could give a watch a processor name with a path in it, which the history index filename was built from; such a name is no longer kept (GHSA-hpjf-fmwg-9rwq) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4937
+    * Security - A restored history index could hold a path in place of a timestamp, which snapshot filenames were built from; such a line is now ignored (GHSA-7437-6jgc-3r98) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4942
+    * Settings - A proxy or browser saved before the private address limit was refused at check time without the settings page saying so, the settings page now warns about it by name (GHSA-pj2f-2vv7-23jx) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4939
+    * Security - MCP get_watch and get_network_log returned a watch's browser steps, JavaScript and recorded login request without the browser permission, they are now hidden without it (GHSA-5g78-c6qw-h6vr, GHSA-gxxq-2qqj-9v36) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4941
+    * Security - Every page answered other sites' scripts (CORS), the settings page with the API key in it included; only the API and the RSS feeds do now (GHSA-99fm-f725-xw79) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4944
+    * UI - Browser Steps and Visual Filter Selector tabs became narrower in 0.71.2, they are at least 80% of the page again (#4931) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4943
+    * Security - The "URL is invalid" message put the watch's URL into the page as markup, it is now escaped (GHSA-xjq7-46h5-gcv2) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4940
+    * Security - A GET to /edit/<uuid>?switch_processor= changed the processor and deleted the watch's history, the parameter is gone (GHSA-c72h-r65p-xp48) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4935
+    * Plugins - Settings Info tab points to the plugin list, and PLUGIN_README refers to changedetection.io/plugins by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4946
+
+
+    **Full Changelog**: https://github.com/dgtlmoon/changedetection.io/compare/0.71.2...0.71.3
 
 
   See the full release history: https://github.com/dgtlmoon/changedetection.io/releases
