@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/tronbyt/server:2.6.1@sha256:279af92ffaece6f2e7259fbfd8bd82487dc1135ba705727a2f8f27c2fa2a67b1
+    image: ghcr.io/tronbyt/server:2.7.0@sha256:5e5ca66465b6664d9cc3c3ceefa05087638402e7f9895b8f31b5f240e3c91f5f
     container_name: saltedlolly-tronbyt_server_1
     hostname: saltedlolly-tronbyt_server_1
     init: true

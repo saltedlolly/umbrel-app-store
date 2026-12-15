@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-tronbyt
 category: automation
 name: Tronbyt
-version: "v2.6.1"
+version: "v2.7.0"
 tagline: Self-hosted server for managing Tidbyt/Tronbyt smart displays without the cloud
 description: >-
   Tronbyt Server manages apps on Tidbyt/Tronbyt smart displays entirely on your own Umbrel, without depending on Tidbyt's cloud backend. It offers a web UI for browsing and configuring apps, generates firmware for flashing a Tidbyt into a Tronbyt, and keeps working even if Tidbyt's servers go offline.
@@ -17,40 +17,55 @@ description: >-
 
   - Supports Tidbyt Gen1/Gen2, Tronbyt S3/S3 Wide, MatrixPortal S3, and Raspberry Pi-driven LED matrix panels
 releaseNotes: >-
-  ## v2.6.1
+  ## v2.7.0
 
-  - Automated update: bump bundled tronbyt/server to v2.6.1
+  - Automated update: bump bundled tronbyt/server to v2.7.0
 
 
   --- tronbyt/server upstream release notes (auto-updated) ---
 
 
-  tronbyt/server v2.6.1
+  tronbyt/server v2.7.0
 
     What's Changed
-    * feat(screeny): randomize seed per render and expose seed conf by @brombomb in https://github.com/tronbyt/server/pull/996
-    * Check for firmware updates every 12 hours, skip unchanged app store refreshes, and show firmware updates on device cards by @saltedlolly in https://github.com/tronbyt/server/pull/998
-    * Add optional sync for draft alpha firmware by @tavdog in https://github.com/tronbyt/server/pull/1001
-    * Send OTA firmware updates from an address the device can use, keeping https where possible by @saltedlolly in https://github.com/tronbyt/server/pull/1004
-    * Retry failed firmware downloads on the next check by @saltedlolly in https://github.com/tronbyt/server/pull/1002
-    * build(deps): bump docker/login-action from 4.7.0 to 4.8.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1005
-    * build(deps): bump github.com/spf13/pflag from 1.0.10 to 1.1.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1006
-    * build(deps): bump github.com/mattn/go-sqlite3 from 1.14.52 to 1.14.53 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1007
-    * build(deps): bump golang.org/x/oauth2 from 0.37.0 to 0.38.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1008
-    * build(deps): bump golang.org/x/text from 0.43.0 to 0.44.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1010
-    * build(deps): bump golang.org/x/mod from 0.42.0 to 0.43.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1009
-    * add app debug output page in system settings. by @tavdog in https://github.com/tronbyt/server/pull/1012
-    * feat: add BLOCK_CUSTOM_APPS to disable app uploads and custom repos by @gabe565 in https://github.com/tronbyt/server/pull/1013
-    * Update pixlet v0.55.1 by @gabe565 in https://github.com/tronbyt/server/pull/1014
-    * feat: let admins bypass BLOCK_CUSTOM_APPS by @gabe565 in https://github.com/tronbyt/server/pull/1015
-    * fix: set Secure on session cookie when serving TLS directly by @gabe565 in https://github.com/tronbyt/server/pull/1018
-    * fix: scope GET /v0/devices to the device when using a device API key by @gabe565 in https://github.com/tronbyt/server/pull/1017
-    * fix(server): access device images through os.Root by @gabe565 in https://github.com/tronbyt/server/pull/1016
-    * test(server): wait for startup preheat in test servers by @gabe565 in https://github.com/tronbyt/server/pull/1019
-    * fix(ui): push config edits to the device again by @gabe565 in https://github.com/tronbyt/server/pull/1020
+    * Add OAuth clients so apps can sign in to online accounts by @ivanovart in https://github.com/tronbyt/server/pull/965
+    * Show firmware updates on the Firmware button by @saltedlolly in https://github.com/tronbyt/server/pull/1021
+    * Show whether a device's firmware is up to date on the firmware page by @saltedlolly in https://github.com/tronbyt/server/pull/1023
+    * fix: allow trusted HTTPS OTA when browser host resolves to device IP by @tavdog in https://github.com/tronbyt/server/pull/1024
+    * build(deps): bump golang from 1.27.3-alpine to 1.27.4-alpine by @dependabot[bot] in https://github.com/tronbyt/server/pull/1025
+    * build(deps): bump golang.org/x/net from 0.60.0 to 0.62.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1026
+    * build(deps): bump golang.org/x/crypto from 0.58.0 to 0.59.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1027
+    * Let apps read the server and device versions (for #951) by @saltedlolly in https://github.com/tronbyt/server/pull/999
+    * Let apps read the newest firmware the server has for a device by @saltedlolly in https://github.com/tronbyt/server/pull/1028
+    * Let an app request a notification sound for a specific render (for #995) by @saltedlolly in https://github.com/tronbyt/server/pull/1000
+    * Explain render interval 0 and app data caching on the app config page by @jvivona in https://github.com/tronbyt/server/pull/1030
+    * Fix login page script so Sign in with Passkey works again by @saltedlolly in https://github.com/tronbyt/server/pull/1031
+    * build(deps): bump golang.org/x/net from 0.62.0 to 0.63.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1032
+    * build(deps): bump the go_modules group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/tronbyt/server/pull/1034
+    * Turn automatic system app updates on by default by @saltedlolly in https://github.com/tronbyt/server/pull/1033
+    * build(deps): bump github.com/gohugoio/hugo from 0.168.0 to 0.170.0 in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/tronbyt/server/pull/1035
+    * Add an install page for apps (Add to Tronbyt) by @saltedlolly in https://github.com/tronbyt/server/pull/1036
+    * build(deps): bump github.com/quic-go/quic-go from 0.65.0 to 0.66.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1037
+    * Add niblet device type and device edit page tweaks by @tavdog in https://github.com/tronbyt/server/pull/1040
+    * Prune firmware releases older than the newest five by @stefanvanburen in https://github.com/tronbyt/server/pull/1043
+    * fix(api): don't create a pushed shadow installation from push_app by @olistic in https://github.com/tronbyt/server/pull/1042
+    * feat: clock_8mhz firmware setting by @RichardD012 in https://github.com/tronbyt/server/pull/1047
+    * docs(firmware): link the flashing steps to the documentation by @ssk2 in https://github.com/tronbyt/server/pull/1046
+    * fix(rotation): keep a stale poll from changing a newer chunk sequence by @olistic in https://github.com/tronbyt/server/pull/1045
+    * Recommended interval 0 was treated as unset so was set to 10 by @tavdog in https://github.com/tronbyt/server/pull/1048
+    * strip out firmware changes html by @tavdog in https://github.com/tronbyt/server/pull/1049
+    * fix(api): record a pushed render as a successful render by @olistic in https://github.com/tronbyt/server/pull/1044
+    * build(deps): bump github.com/coreos/go-oidc/v3 from 3.21.0 to 3.22.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1050
+    * build(deps): bump golang.org/x/crypto from 0.59.0 to 0.60.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1051
+    * build(deps): bump github.com/go-git/go-git/v6 from 6.0.0-beta.1 to 6.0.0-beta.2 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1052
+    * don't trigger ota update via socket disconnect. by @tavdog in https://github.com/tronbyt/server/pull/1053
 
+    New Contributors
+    * @olistic made their first contribution in https://github.com/tronbyt/server/pull/1042
+    * @RichardD012 made their first contribution in https://github.com/tronbyt/server/pull/1047
+    * @ssk2 made their first contribution in https://github.com/tronbyt/server/pull/1046
 
-    **Full Changelog**: https://github.com/tronbyt/server/compare/v2.6.0...v2.6.1
+    **Full Changelog**: https://github.com/tronbyt/server/compare/v2.6.1...v2.7.0
 
 
   See the full release history: https://github.com/tronbyt/server/releases
