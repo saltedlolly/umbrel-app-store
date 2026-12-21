@@ -1,4 +1,4 @@
-FROM docker.io/zoeyvid/npmplus:2026-12-09-r2@sha256:9a148e06f8e3a4d86dc5e41a692a430eca65f93d50db34bc841c1c2b4666e391
+FROM docker.io/zoeyvid/npmplus:2026-12-19-r1@sha256:86ca6aa6fac2fa0c9070ac7a4097f4e1588f99a72c0c8973efee05784170531a
 
 # Copy our entrypoint wrapper
 COPY entrypoint-wrapper.sh /entrypoint-wrapper.sh

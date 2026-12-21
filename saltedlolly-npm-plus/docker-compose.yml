@@ -5,7 +5,7 @@ services:
       APP_PORT: 8080
 
   launcher:
-    image: ghcr.io/saltedlolly/npmplus-launcher@sha256:a8c4eb9b583c2bb9a26bf93727aa0c6c2c930ec86ad40f0a6d2d060e7a9a66ba
+    image: ghcr.io/saltedlolly/npmplus-launcher@sha256:15f8990bad17e24fb847eea11fb2a26fbeb745454c2ba60f98b584a543700d14
     init: true
     restart: on-failure
     security_opt:
@@ -30,7 +30,7 @@ services:
       - ${APP_SALTEDLOLLY_NPM_PLUS_DATA_DIR}/nginx/logs:/data/logs:ro
 
   npmplus:
-    image: ghcr.io/saltedlolly/npmplus-wrapper@sha256:cb1318d2c51257c7db62d6a8fc07dc5b7b1be3342b6221a012e799a4b05b0e1c
+    image: ghcr.io/saltedlolly/npmplus-wrapper@sha256:e0c8ae0736ecb8b1955db7993b0f441afdf38443809d49cafb083dfaa86015b2
     restart: on-failure
     stop_grace_period: 30s
     cap_drop:

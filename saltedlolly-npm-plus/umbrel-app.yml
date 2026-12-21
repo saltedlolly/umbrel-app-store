@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-npm-plus
 category: networking
 name: NPMplus
-version: "2026-12-09-r2"
+version: "2026-12-19-r1"
 tagline: Publish your services with a modern, security-focused reverse proxy
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not install or work correctly yet. Check back soon.
@@ -38,28 +38,28 @@ description: >-
 
   ⚠️ Uninstalling this app deletes its persistent app data. Back it up before uninstalling or migrating an existing installation.
 releaseNotes: >-
-  ## 2026-12-09-r2
+  ## 2026-12-19-r1
 
-  - Automated update: bump bundled zoeyvid/npmplus to 2026-12-09-r2
+  - Automated update: bump bundled zoeyvid/npmplus to 2026-12-19-r1
 
 
   --- zoeyvid/npmplus upstream release notes (auto-updated) ---
 
 
-  zoeyvid/npmplus 2026-11-18-r1
+  zoeyvid/npmplus 2026-12-19-r1
 
     What Changed since the last release
-    * update nginx to fix todays published CVEs
+    * (breaking): adjust the log format to match the current develop builds, make sure to update your crowdsec collections
 
     Image tags:
-    * `docker.io/zoeyvid/npmplus:2026-11-18-r1` (fixed to this release)
-    * `ghcr.io/zoeyvid/npmplus:2026-11-18-r1` (fixed to this release)
+    * `docker.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
+    * `ghcr.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
     * `docker.io/zoeyvid/npmplus:latest` (latest stable)
     * `ghcr.io/zoeyvid/npmplus:latest` (latest stable)
     * `docker.io/zoeyvid/npmplus:beta` (latest beta/stable)
     * `ghcr.io/zoeyvid/npmplus:beta` (latest beta/stable)
 
-    **Full Changelog**: https://github.com/ZoeyVid/NPMplus/compare/2026-10-22-r1...2026-11-18-r1
+    **Full Changelog**: https://github.com/ZoeyVid/NPMplus/compare/2026-12-09-r2...2026-12-19-r1
 
 
   See the full release history: https://github.com/zoeyvid/npmplus/releases
