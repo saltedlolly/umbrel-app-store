@@ -3,7 +3,7 @@ id: saltedlolly-audiobookshelf
 name: ABS NAS Edition
 tagline: Audiobookshelf with NAS support
 category: media
-version: "2.39.0"
+version: "3.0.0"
 icon: https://raw.githubusercontent.com/saltedlolly/umbrel-app-store/master/saltedlolly-audiobookshelf/icon.svg
 port: 23378
 description: >-
@@ -138,58 +138,53 @@ gallery:
   - https://raw.githubusercontent.com/saltedlolly/umbrel-app-store/master/saltedlolly-audiobookshelf/gallery/3.jpg
   - https://raw.githubusercontent.com/saltedlolly/umbrel-app-store/master/saltedlolly-audiobookshelf/gallery/4.jpg
 releaseNotes: >-
-  ## 2.39.0
+  ## 3.0.0
 
-  - Automated update: bump bundled advplyr/audiobookshelf to v2.39.0
+  - Automated update: bump bundled advplyr/audiobookshelf to v3.0.0
 
 
   --- Audiobookshelf upstream release notes (auto-updated) ---
 
 
-  Audiobookshelf v2.39.0
+  Audiobookshelf v3.0.0
 
-    Important: New authentication system was added in [v2.26.0](https://github.com/advplyr/audiobookshelf/releases/tag/v2.26.0). See https://github.com/advplyr/audiobookshelf/discussions/4460 for details.
+    Breaking change: Legacy auth tokens are removed. See https://github.com/advplyr/audiobookshelf/discussions/4460 for details.
 
     Added
 
-    - API: Podcast episode batch get, update, delete, and download endpoints by @mikiher in #5799
-
-    Fixed
-
-    - Server crash during quick match when a series or book link already exists #4775 #5215 by @mikiher in #5710
-    - Server crash when adding a book that is already in the collection, including batch add by @mikiher in #5716
-    - Upload reporting success when a file was not written, and silently replacing an existing file #5745 by @mikiher in #5772
-    - API cache storing a response that was invalidated while the request was still running #5787 by @mikiher in #5788
-    - Collections list returning books the user cannot access
-    - Server crash on share endpoints when the start time or current time is invalid
-    - Cover search socket event crashing on an invalid payload
-    - Non-admin users able to sync another user's playback session
-    - Playlist endpoints accepting an item from another library, or a podcast episode from a different podcast
-    - Series endpoints accessible without access to the series library
-    - Get series endpoint returning a series when the user cannot access any of its books
-    - Non-root admin able to unlink the root user from OpenID
-    - E-reader device updates allowed without the create e-reader permission
-    - Author image and library item cover endpoints accepting an id that is not a UUID
-    - RSS feed endpoints accepting a slug that contains a null byte
+    - New web client (See [audiobookshelf-client-react](https://github.com/audiobookshelf/audiobookshelf-client-react) repo)
+      - New unified e-reader
+      - Redesigned mini player and new fullscreen player
+      - New light and black themes
+      - More mobile-friendly
+      - Better accessibility, including keyboard navigation and aria labels
+      - Playlist and collection pages support grid and list view
+      - Podcast latest page is infinite scroll
+      - New library item edit modal (details, cover, chapters, match)
+      - Podcast home page supports selecting episodes and running bulk actions
 
     Updated
 
-    - Failed logins use one server-wide limit, and failed password changes are limited per user. Refresh and OpenID routes are no longer rate-limited by @mikiher in #5705
-    - Uploads can add files to an existing item folder, and overwrite existing files only when requested #5745 by @mikiher in #5772
-    - Path exists check uses the same rules as upload by @mikiher in #5772
-    - Author descriptions are sanitized before they are stored or returned by @mikiher in #5748
-    - HTML sanitizer strips encoded tags
-    - API: Media progress updates only apply progress fields
-    - Faster expanded podcast loading for batch, playlist, in-progress, and library download requests by @mikiher in #5799
-    - More strings translated
-      - German by cebo29
+    - The server requires the React client to start (See the [readme](https://github.com/advplyr/audiobookshelf/blob/master/readme.md#run-from-source) to build your own)
+    - The user legacy API token has been removed. Use API keys instead
+    - `ROUTER_BASE_PATH` sets the base path for the server and the web client. The default is `/audiobookshelf`, the same as v2. Set `ROUTER_BASE_PATH=` to use no base path
+    - Links to Vue client pages, including bookmarks and the website links of existing RSS feeds, redirect to the matching pages
+
+    Fixed
+
+    - Socket events sent only to users who can access them by @mikiher in #5848
+    - Server crash on logout when the cookie is invalid
+    - Library item cover endpoint serving a file that is not a supported image type
+    - Ebook cover extractor using a file whose extension is not a supported image type
+    - Local session sync not checking that the user can access the item's library
+    - Non-root users able to delete root API keys
 
     Internal
 
-    - Pin Node.js 24 in `.nvmrc`, `package.json` engines, and GitHub workflows
-    - Add SECURITY.md
+    - Remove the Vue client by @mikiher in #5858 #5871
+    - Workflow to build, test, and publish Debian packages by @mikiher in #5781
 
-    … (truncated) Full release notes: https://github.com/advplyr/audiobookshelf/releases/tag/v2.39.0
+    **Full Changelog**: https://github.com/advplyr/audiobookshelf/compare/v2.39.0...v3.0.0
 
 
   See the full release history: https://github.com/advplyr/audiobookshelf/releases
