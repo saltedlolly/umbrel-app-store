@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-changedetection
 category: automation
 name: changedetection.io
-version: "0.71.4"
+version: "0.71.5"
 tagline: Monitor any website for changes and get notified
 description: >-
   ⚠️ UNDER CONSTRUCTION: this app is still being tested and may not work correctly yet. Check back soon.
@@ -23,57 +23,58 @@ description: >-
 
   All watches, settings, and page-snapshot history are stored under this app's persistent data directory and survive restarts and updates. Uninstalling this app deletes them - back up first if you want to keep your watch list.
 releaseNotes: >-
-  ## 0.71.4
+  ## 0.71.5
 
-  - Update changedetection.io to upstream release 0.71.4.
+  - Update changedetection.io to upstream release 0.71.5.
 
 
   --- dgtlmoon/changedetection.io upstream release notes (auto-updated) ---
 
 
-  dgtlmoon/changedetection.io 0.71.4
+  dgtlmoon/changedetection.io 0.71.5
 
     What's Changed
-    * Notifications - One refused for a setting (a private address ...) stayed failed after the setting was fixed, it is now tried again when the application starts by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4951
-    * Settings - There was no way to end the logins of other browsers without changing the password, there is now "Log out all sessions" by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4950
-    * Security - The difference API sent text of the monitored page as HTML, it is now escaped for format=html and htmlcolor (GHSA-pggv-vxjf-c8rh) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4952
-    * UI - Notification activity - Failed notifications were hard to find and the selected one could be out of view, there is now a "Failed (n)" tab and links end in the #anchor of the row by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4949
-    * Security - The add-watch preview answered a refused URL as HTML with the URL in it, its refusals are plain text now (GHSA-pggv-vxjf-c8rh) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4953
-    * Security - /static/screenshot/ and /static/visual_selector_data/ read from a path made of what was asked for, they only answer for the UUID of a watch now (GHSA-c329-wwfv-mpx9) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4957
-    * Security - A page with many unclosed comments or script tags held the LLM restock check for minutes, its page patterns now read the page once and run with the regex timeout (GHSA-4rm6-9cr5-fp96) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4958
-    * Security - A template could be made to loop or grow without end, its output was only cut after all of it was made; a render now stops at its limits (GHSA-rf2h-w485-whw7, GHSA-8x7r-2g5q-7q7h) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4961
-    * Security - A notification URL's headers and payload fields were shown unmasked by the MCP tools and the notification activity, their values are hidden now (GHSA-2ghj-x7jq-hjr2) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4962
-    * Security - The 'markdown' notification format sent the page's text on as live HTML, it is escaped there as in the HTML formats (GHSA-pxcj-3pmf-g5v9) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4960
-    * API - A 'uuid' sent when creating a group was kept on it and its tag.json went to that uuid's directory, read-only fields are dropped on create as they are on update by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4959
-    * Watch list - The page and the API's list of watches took seconds with 100,000 watches, a page is now sorted and rendered on its own and what is the same for every watch is worked out once by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4963
-    * Docker - Move the image base from Debian 12 bookworm to Debian 13 trixie by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4954
-    * Preview - The preview of a watch with no snapshot and no error answered a 500, it shows the 'Preview unavailable' message as it does for a watch with an error by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4965
-    * Fetchers - A fetch_backend that names a module ('playwright', 'requests') gets the default fetcher instead of crashing with 'module' object is not callable by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4956
-    * ci: use uv for Alpine dependency installation by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4972
-    * Puppeteer fetcher - A refused browser connection would lose its "check your access" message with pyppeteer-ng 2.0.1, the status code is now read from either websocket client by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4973
-    * Docker - Python 3.11 reaches EOL in 2027, the image now uses Python 3.13 by default by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4966
-    * Security - The edit page's Delete and Clear History dialogs put the watch's URL into the page as markup, it is now shown as text (GHSA-qw99-q5rc-hmvf) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4974
-    * Translations - Russian (and four French strings) called a watch a clock or wristwatch, it is now a "monitor" by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4975
-    * Extra browsers - A ws:// or wss:// browser connects with Playwright when the system browser is Selenium by @yogev-nimble in https://github.com/dgtlmoon/changedetection.io/pull/4924
-    * XPath filters - A large page no longer freezes the whole app for ~30s after each check, xpath_filter() no longer clear()s the tree under elementpath's node tree by @davidsarkany in https://github.com/dgtlmoon/changedetection.io/pull/4976
-    * UI - Watch list: the title column could be squeezed to one letter wide between 768 and 1199px, it now keeps room for a few words (#4978) by @lumpen-mya in https://github.com/dgtlmoon/changedetection.io/pull/4979
-    * MCP - recheck_watches could answer with the result of an earlier check, it now waits for the one that was asked for by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4980
-    * Security - A template could still use all the memory or run past its time limit, one that can be a lot of work is now rendered in a process of its own (GHSA-q7g5-84g8-3cjr) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4981
-    * Private addresses could only be allowed all at once, ALLOW_IANA_PRIVATE_HOSTS now allows only the hosts and subnets it lists (#4971) by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4982
-    * Unused imports had piled up in the app code, they are removed and the ones that are needed are marked by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4983
-    * Plugins - A processor could only fetch the watch's own URL safely and its report of changes came back as removed lines, added fetch_url() and snapshot_to_diff_from() by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4984
-    * Checks - A check that never finished fetching kept its worker from all other watches, it is now stopped after 5 minutes by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4985
-    * UI - Watch list: a row could stay on "Checking now" when the watch was queued twice, dropping the second check now updates the row by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4987
-    * Plugins - A plugin could not add its own tabs, fetch with the watch's browser or suggest a processor for a URL, now it can by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4986
-    * Checks - Lowering the number of workers could lose checks that were running or just queued, a removed worker now finishes its check first by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/4988
+    * Startup - Every watch was built twice when the datastore was loaded, and its history index read twice by @searchformyusername in https://github.com/dgtlmoon/changedetection.io/pull/4997
+    * History - With a history limit, a page that went back to earlier text lost its newest snapshot and sent no notification by @searchformyusername in https://github.com/dgtlmoon/changedetection.io/pull/4996
+    * Import - Respect false and zero in the Wachete Dynamic Wachet column by @67-luck in https://github.com/dgtlmoon/changedetection.io/pull/5004
+    * fix: click X,Y at the viewport position of a document point by @pcbeingused33 in https://github.com/dgtlmoon/changedetection.io/pull/4927
+    * Notifications - {{ change_datetime }} used today's UTC offset for the time of the change, so a change from the other half of the daylight saving year was an hour off by @shaurya703 in https://github.com/dgtlmoon/changedetection.io/pull/5005
+    * Import - Distill.io CSS exclude is stored as a list, not a string by @RubberDuck-OpenSourceTeam in https://github.com/dgtlmoon/changedetection.io/pull/4990
+    * Import - A value in a Wachete spreadsheet column with no title made the whole row fail, that cell is now left out by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5006
+    * Restock - Track price changes to and from zero by @searchformyusername in https://github.com/dgtlmoon/changedetection.io/pull/4992
+    * Tests - test_send_test_notification_goes_through_the_queue failed now and then, it now waits for the count of attempts by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5007
+    * build(deps): bump babel from 2.18.0 to 2.19.0 by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4969
+    * build(deps): bump cryptography from 50.0.2 to 51.0.1 by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/4970
+    * Tests - A request refused by the request guard for its Cookie header could not be looked into, the start and end of each cookie is now logged by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5008
+    * Notifications - A diff token could not be cut to a maximum length for services with a character limit, max_len= now does that by @TobinPalmer in https://github.com/dgtlmoon/changedetection.io/pull/4912
+    * UI - Time between checks: the unit of each field was beside it and hard to scan, it is now under its field and the system default is spelled out by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5009
+    * UI - The watch list and edit page had script errors in the console that no test saw, they are fixed and a browser test now fails on any by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5010
+    * Plugins - A plugin could not offer anything next to a watch's error in the watch list, now it can add links there and point out a setting on the edit page by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5015
+    * i18n: add Swedish (sv) translation by @0xNorin in https://github.com/dgtlmoon/changedetection.io/pull/5014
+    * Tests - A check still running when a test ended could save its watch after cleanup and leak into the next test, the end of a test now waits for it by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5011
+    * UI - A page answering 410 was reported as "Access denied or blocked", it now says "Page is gone" by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5016
+    * fix: ignore stale watch row updates by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/5035
+    * Update authlib requirement from <2.0,>=1.9.8 to >=1.9.10,<2.0 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/4890
+    * Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/4889
+    * Update selenium requirement from ~=4.52.0 to ~=4.54.0 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/4819
+    * Groups - Honor "Strip ignored lines" on watches using Main settings by @arnavsharma93 in https://github.com/dgtlmoon/changedetection.io/pull/5031
+    * History - Two snapshots where only ignored text was different were saved as one file and one showed the wrong text, each text now has its own file by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5000
+    * Bump apprise from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/5042
+    * Update ruff requirement from >=0.17.5 to >=0.17.7 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/5041
+    * Update regex requirement from >=2026.11.15 to >=2026.12.10 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/5040
+    * Update python-socketio requirement from <6,>=5.18.1 to >=5.20.0,<6 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/5038
+    * fix(llm-restock): strip reasoning blocks before parsing restock JSON by @pcbeingused33 in https://github.com/dgtlmoon/changedetection.io/pull/5032
+    * UI - Watch list on narrow screens: the menu button and Edit were off the screen, the menu and the cards now stay as wide as the screen by @searchformyusername in https://github.com/dgtlmoon/changedetection.io/pull/5012
+    * tests: pause watch before setting HAR_UUID_RECORD in data package test by @Viper780 in https://github.com/dgtlmoon/changedetection.io/pull/5046
+    * Visual Selector / Restock - Element data has the text features to find a price by how it looks, a price split over elements is one element by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5048
+    * UI - Favicon next to page title on edit, preview and history pages by @dgtlmoon in https://github.com/dgtlmoon/changedetection.io/pull/5050
+    * UI - Tab reached links in the closed menu and support panel, they are skipped now and Escape returns to the button by @searchformyusername in https://github.com/dgtlmoon/changedetection.io/pull/4999
+    * Diff - A word added at the end of a line no longer shows the word before it as removed and added again by @farisbasha in https://github.com/dgtlmoon/changedetection.io/pull/4967
+    * Translations - Arabic: fill in the missing strings by @jssrom in https://github.com/dgtlmoon/changedetection.io/pull/5053
+    * fix(imports): skip only the failing row in custom XLSX import by @pcbeingused33 in https://github.com/dgtlmoon/changedetection.io/pull/5054
+    * Update litellm requirement from >=1.106.2 to >=1.114.0 by @dependabot[bot] in https://github.com/dgtlmoon/changedetection.io/pull/5039
 
-    New Contributors
-    * @Viper780 made their first contribution in https://github.com/dgtlmoon/changedetection.io/pull/4954
-    * @yogev-nimble made their first contribution in https://github.com/dgtlmoon/changedetection.io/pull/4924
-    * @davidsarkany made their first contribution in https://github.com/dgtlmoon/changedetection.io/pull/4976
-    * @lumpen-mya made their first contribution in https://github.com/dgtlmoon/changedetection.io/pull/4979
-
-    … (truncated) Full release notes: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.4
+    … (truncated) Full release notes: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.5
 
 
   See the full release history: https://github.com/dgtlmoon/changedetection.io/releases
