@@ -2,7 +2,7 @@ manifestVersion: 1
 id: saltedlolly-tronbyt
 category: automation
 name: Tronbyt
-version: "v2.7.1"
+version: "v2.8.0"
 tagline: Self-hosted server for managing Tidbyt/Tronbyt smart displays without the cloud
 description: >-
   Tronbyt Server manages apps on Tidbyt/Tronbyt smart displays entirely on your own Umbrel, without depending on Tidbyt's cloud backend. It offers a web UI for browsing and configuring apps, generates firmware for flashing a Tidbyt into a Tronbyt, and keeps working even if Tidbyt's servers go offline.
@@ -17,29 +17,38 @@ description: >-
 
   - Supports Tidbyt Gen1/Gen2, Tronbyt S3/S3 Wide, MatrixPortal S3, and Raspberry Pi-driven LED matrix panels
 releaseNotes: >-
-  ## v2.7.1
+  ## v2.8.0
 
-  - Automated update: bump bundled tronbyt/server to v2.7.1
+  - Automated update: bump bundled tronbyt/server to v2.8.0
 
 
   --- tronbyt/server upstream release notes (auto-updated) ---
 
 
-  tronbyt/server v2.7.1
+  tronbyt/server v2.8.0
 
     What's Changed
-    * bump pixlet by @tavdog in https://github.com/tronbyt/server/pull/1055
-    * fix(api): show a pushed installation for its display time by @olistic in https://github.com/tronbyt/server/pull/1054
-    * fix(auth): don't remember websocket handshakes as post-login redirects by @tavdog in https://github.com/tronbyt/server/pull/1057
-    * fix(ws): complete the preview wait for pushed installations by @olistic in https://github.com/tronbyt/server/pull/1056
-    * build(deps): bump golang.org/x/text from 0.44.0 to 0.45.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1063
-    * build(deps): bump golang.org/x/mod from 0.43.0 to 0.44.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1061
-    * build(deps): bump github.com/mattn/go-sqlite3 from 1.14.53 to 1.14.55 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1060
-    * build(deps): bump golang.org/x/net from 0.63.0 to 0.65.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1059
-    * build(deps): bump github.com/air-verse/air from 1.65.1 to 1.67.7 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1062
+    * do not redirect to settings/admin for newly registered users. by @tavdog in https://github.com/tronbyt/server/pull/1064
+    * fix: reject dot filenames in upload delete by @tavdog in https://github.com/tronbyt/server/pull/1066
+    * refactor(server): use os.Root for remaining user file access by @gabe565 in https://github.com/tronbyt/server/pull/1067
+    * ci: update Linux runners to Ubuntu 26.04 by @gabe565 in https://github.com/tronbyt/server/pull/1068
+    * feat(ws): let devices report a smaller max chunk size in client_info by @Danrarbc in https://github.com/tronbyt/server/pull/1065
+    * fix: keep the stored original when an image is split again by @Danrarbc in https://github.com/tronbyt/server/pull/1069
+    * build(deps): bump golang from 1.27.4-alpine to 1.27.5-alpine by @dependabot[bot] in https://github.com/tronbyt/server/pull/1070
+    * build(deps): bump github.com/quic-go/quic-go from 0.66.0 to 0.67.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1071
+    * build(deps): bump github.com/air-verse/air from 1.67.7 to 1.68.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1072
+    * build(deps): bump golang.org/x/crypto from 0.61.0 to 0.62.0 by @dependabot[bot] in https://github.com/tronbyt/server/pull/1073
+    * Keep the full name of exported configs with spaces or special characters by @monlex13 in https://github.com/tronbyt/server/pull/1074
+    * Schedules: use the device date for app recurrence by @monlex13 in https://github.com/tronbyt/server/pull/1075
+    * ci: migrate Windows MSYS2 build from deprecated MINGW64 to UCRT64 by @IngmarStein in https://github.com/tronbyt/server/pull/1077
+    * ci: use xcode-27 runner for macOS builds by @IngmarStein in https://github.com/tronbyt/server/pull/1078
+    * feat(api): expose firmware update status, cached release notes, and OTA trigger by @IngmarStein in https://github.com/tronbyt/server/pull/1076
 
+    New Contributors
+    * @Danrarbc made their first contribution in https://github.com/tronbyt/server/pull/1065
+    * @monlex13 made their first contribution in https://github.com/tronbyt/server/pull/1074
 
-    **Full Changelog**: https://github.com/tronbyt/server/compare/v2.7.0...v2.7.1
+    **Full Changelog**: https://github.com/tronbyt/server/compare/v2.7.1...v2.8.0
 
 
   See the full release history: https://github.com/tronbyt/server/releases
