@@ -79,7 +79,7 @@ current_version() {
 
 # Newest non-draft, non-prerelease ipfs/kubo release with a clean vX.Y.Z tag.
 resolve_latest_tag() {
-  curl -sf "$UPSTREAM_RELEASES_API" | python3 -c "
+  curl -sfL "$UPSTREAM_RELEASES_API" | python3 -c "
 import json, re, sys
 
 data = json.load(sys.stdin)
@@ -171,7 +171,7 @@ update_release_notes() {
   echo "Fetching ipfs/kubo's own release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "https://api.github.com/repos/ipfs/kubo/releases?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "https://api.github.com/repos/ipfs/kubo/releases?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return

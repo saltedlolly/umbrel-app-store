@@ -121,7 +121,7 @@ current_upstream_tag() {
 }
 
 resolve_latest_tag() {
-  curl -sf "$UPSTREAM_RELEASES_API" | python3 -c '
+  curl -sfL "$UPSTREAM_RELEASES_API" | python3 -c '
 import json, re, sys
 releases = json.load(sys.stdin)
 pattern = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+$")
@@ -225,7 +225,7 @@ update_release_notes() {
   release_file=$(mktemp)
 
   echo "Fetching upstream release notes for $tag..."
-  if ! curl -sf "https://api.github.com/repos/kikootwo/ReadMeABook/releases/tags/$tag" -o "$release_file"; then
+  if ! curl -sfL "https://api.github.com/repos/kikootwo/ReadMeABook/releases/tags/$tag" -o "$release_file"; then
     rm -f "$release_file"
     fail "Could not fetch upstream release notes for $tag"
   fi

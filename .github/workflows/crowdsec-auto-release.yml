@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           cutoff="$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)"
 
-          crowdsec_releases="$(curl -sf \
+          crowdsec_releases="$(curl -sfL \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/crowdsecurity/crowdsec/releases?per_page=20")"
@@ -62,7 +62,7 @@ jobs:
           ')"
           crowdsec_version="${crowdsec_version#v}"
 
-          webui_releases="$(curl -sf \
+          webui_releases="$(curl -sfL \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/TheDuffman85/crowdsec-web-ui/releases?per_page=20")"

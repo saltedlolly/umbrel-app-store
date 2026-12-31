@@ -98,7 +98,7 @@ current_pinned_tag() {
 # Newest non-draft, non-prerelease changedetection.io release with a clean
 # X.Y.Z tag (its GitHub releases map 1:1 to its published image tags).
 resolve_latest_cdio_tag() {
-  curl -sf "$CDIO_RELEASES_API" | python3 -c "
+  curl -sfL "$CDIO_RELEASES_API" | python3 -c "
 import json, re, sys
 
 data = json.load(sys.stdin)
@@ -260,7 +260,7 @@ update_release_notes() {
   echo "Fetching changedetection.io's own release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "$CDIO_RELEASES_API" -o "$releases_file"; then
+  if ! curl -sfL "$CDIO_RELEASES_API" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return

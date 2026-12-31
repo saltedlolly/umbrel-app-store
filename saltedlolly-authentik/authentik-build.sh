@@ -107,7 +107,7 @@ set_version_in_app_yml() {
 fetch_releases() {
   local out
   out="$(mktemp)"
-  if ! curl -sf ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} \
+  if ! curl -sfL ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} \
       "https://api.github.com/repos/${UPSTREAM_REPO}/releases?per_page=100" -o "$out"; then
     rm -f "$out"
     echo "❌ Error: could not fetch ${UPSTREAM_REPO} releases" >&2
@@ -248,7 +248,7 @@ update_release_notes() {
   echo "Fetching ${UPSTREAM_REPO}'s release notes for $target_tag..."
   local release_file
   release_file="$(mktemp)"
-  if ! curl -sf ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} \
+  if ! curl -sfL ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} \
       "https://api.github.com/repos/${UPSTREAM_REPO}/releases/tags/${target_tag//\//%2F}" -o "$release_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$release_file"

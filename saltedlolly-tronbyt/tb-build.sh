@@ -152,7 +152,7 @@ update_release_notes() {
   echo "Fetching tronbyt/server's own release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "https://api.github.com/repos/tronbyt/server/releases?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "https://api.github.com/repos/tronbyt/server/releases?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return
@@ -296,7 +296,7 @@ update_tronbyt_pin() {
     echo "Using explicitly supplied tronbyt/server version: $latest_version (skipping GitHub release lookup)"
   else
     echo "Fetching latest release from GitHub..."
-    latest_version=$(curl -s https://api.github.com/repos/tronbyt/server/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
+    latest_version=$(curl -sL https://api.github.com/repos/tronbyt/server/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
 
     if [[ -z "$latest_version" ]]; then
       echo "⚠️  Could not fetch latest version from GitHub, skipping update" >&2

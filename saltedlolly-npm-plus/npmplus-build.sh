@@ -126,7 +126,7 @@ update_upstream_version() {
 check_upstream_version() {
   echo "Checking zoeyvid/npmplus upstream version..."
   local latest
-  latest=$(curl -s "https://api.github.com/repos/ZoeyVid/NPMplus/releases/latest" | \
+  latest=$(curl -sL "https://api.github.com/repos/ZoeyVid/NPMplus/releases/latest" | \
     grep -o '"tag_name": "[^"]*' | cut -d'"' -f4)
 
   if [[ -z "$latest" ]]; then
@@ -246,7 +246,7 @@ update_release_notes() {
   echo "Fetching zoeyvid/npmplus release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "https://api.github.com/repos/ZoeyVid/NPMplus/releases?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "https://api.github.com/repos/ZoeyVid/NPMplus/releases?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving as-is"
     rm -f "$releases_file"
     return

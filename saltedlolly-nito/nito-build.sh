@@ -123,7 +123,7 @@ core_of() {
 # version only. Ordered by version number (Nito Core, then build), not date.
 resolve_latest_nito_docker_build() {
   local core="${1:-}"
-  curl -sf "$NITO_DOCKER_RELEASES_API?per_page=50" | python3 -c "
+  curl -sfL "$NITO_DOCKER_RELEASES_API?per_page=50" | python3 -c "
 import json, re, sys
 core = sys.argv[1]
 data = json.load(sys.stdin)
@@ -254,7 +254,7 @@ update_release_notes() {
   echo "Fetching Nito-core's own release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "${NITO_CORE_RELEASES_API}?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "${NITO_CORE_RELEASES_API}?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return

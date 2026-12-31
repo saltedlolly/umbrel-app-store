@@ -132,7 +132,7 @@ update_ddns_version() {
   else
     # Get latest stable release tag from GitHub
     echo "Fetching latest release from GitHub..."
-    latest_version=$(curl -s https://api.github.com/repos/favonia/cloudflare-ddns/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
+    latest_version=$(curl -sL https://api.github.com/repos/favonia/cloudflare-ddns/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
 
     if [[ -z "$latest_version" ]]; then
       echo "⚠️  Could not fetch latest version from GitHub, skipping update" >&2
@@ -309,7 +309,7 @@ update_release_notes() {
   echo "Fetching favonia/cloudflare-ddns's own release notes for $target_tag..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "https://api.github.com/repos/favonia/cloudflare-ddns/releases?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "https://api.github.com/repos/favonia/cloudflare-ddns/releases?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return
