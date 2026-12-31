@@ -52,6 +52,14 @@ If you notice a real user being banned, first lift the ban: open the CrowdSec da
 
 Audiobookshelf answers "not found" (404) when a book has no cover or an author has no photo. Its apps ask for the picture of every book on screen, so browsing a library with a few coverless books can look like a scan and get your whole home connection banned. The app ignores these picture requests for you, on any domain. Every other request still counts, so you don't need to do anything for this.
 
+### Built in: Audiobookshelf apps with an expired sign-in
+
+When an Audiobookshelf app's sign-in expires, it can keep repeating the same request, which looks like password guessing and can get your whole home connection banned. The app ignores these requests for you, on any domain. Audiobookshelf's sign-in page is still protected against password guessing. If an app has stopped syncing, sign out of it and in again.
+
+### Built in: bans don't renew themselves
+
+While an address is banned, NPMplus answers it with a "blocked" page (403). CrowdSec ignores those answers, so a phone or computer that keeps trying doesn't make the ban last longer. Once the ban ends, everything counts again.
+
 ### Example: Audiobookshelf
 
 This goes further than the built-in rule: it ignores all of Audiobookshelf's app API calls (`/api/...`) on your Audiobookshelf domain, while its login page stays protected against password guessing.

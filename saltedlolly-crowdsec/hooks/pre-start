@@ -55,3 +55,36 @@ whitelist:
   expression:
     - evt.Meta.http_status == '404' && evt.Meta.http_path matches '^(/audiobookshelf)?/api/(items/[0-9a-fA-F-]{36}/cover|authors/[0-9a-fA-F-]{36}/image)([?].*)?$'
 EOF
+
+# When an Audiobookshelf app's sign-in expires, Audiobookshelf answers 401
+# until the app renews it. Some apps keep repeating the same call (mostly
+# progress sync), which LePresidente/http-generic-401-bf (repeated POST 401s
+# on one path) reads as password guessing, banning the whole home connection.
+# These calls only accept a token, never a password, so ignore their 401s.
+# Listed one by one because other apps do take passwords under /api/ (for
+# example NPMplus at /api/tokens). Audiobookshelf's own sign-in (/login and
+# /auth/...) still counts.
+cat > "${PARSER_DIR}/umbrel-audiobookshelf-expired-sign-in.yaml" <<'EOF'
+# Managed by the Umbrel CrowdSec app - changes are overwritten on start
+name: saltedlolly/audiobookshelf-expired-sign-in
+description: "Ignore Audiobookshelf's 401 to an app whose sign-in has expired"
+whitelist:
+  reason: "Audiobookshelf: app sign-in expired (no password involved)"
+  expression:
+    - evt.Meta.http_status == '401' && evt.Meta.http_verb == 'POST' && evt.Meta.http_path matches '^(/audiobookshelf)?/api/(authorize|session/(local|local-all|[0-9a-fA-F-]{36}/(sync|close))|items/[0-9a-fA-F-]{36}/play(/[0-9a-fA-F-]{36})?)([?].*)?$'
+EOF
+
+# NPMplus answers a banned visitor with 403, and those answers come back here
+# in its access log. Without this, http-generic-403-bf and http-probing count
+# them as new offences, so a ban renews itself for as long as any device keeps
+# trying. Ignore 403s only while the address has an active ban: it is already
+# blocked, and counting starts again as soon as the ban ends.
+cat > "${PARSER_DIR}/umbrel-already-banned.yaml" <<'EOF'
+# Managed by the Umbrel CrowdSec app - changes are overwritten on start
+name: saltedlolly/already-banned
+description: "Ignore the ban page's own 403s, so a ban can't renew itself"
+whitelist:
+  reason: "Already banned (the ban page's own 403)"
+  expression:
+    - evt.Meta.http_status == '403' && GetActiveDecisionsCount(evt.Meta.source_ip) > 0
+EOF
