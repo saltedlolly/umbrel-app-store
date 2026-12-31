@@ -164,7 +164,7 @@ The source code is in this folder on GitHub.
 
 ## Credits
 
-- [Audiobookshelf](https://github.com/advplyr/audiobookshelf) by advplyr and contributors
+- [Audiobookshelf](https://github.com/audiobookshelf/audiobookshelf) by advplyr and contributors
 - NAS Edition by Olly Stedall ([saltedlolly](https://saltedlolly.com))
 
 This project follows the same licence as Audiobookshelf.

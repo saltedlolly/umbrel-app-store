@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       force_version:
-        description: 'Optional: pretend the eligible advplyr/audiobookshelf version is this (e.g. 2.37.0), for testing'
+        description: 'Optional: pretend the eligible audiobookshelf/audiobookshelf version is this (e.g. 2.37.0), for testing'
         required: false
         type: string
 
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   check-upstream:
-    name: Check advplyr/audiobookshelf for an eligible release (2-day buffer)
+    name: Check audiobookshelf/audiobookshelf for an eligible release (2-day buffer)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -39,17 +39,17 @@ jobs:
             .github/scripts/upstream-image-ready.sh
           sparse-checkout-cone-mode: false
 
-      - name: Find newest advplyr/audiobookshelf release that has cleared the 2-day buffer
+      - name: Find newest audiobookshelf/audiobookshelf release that has cleared the 2-day buffer
         id: latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           cutoff="$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)"
-          releases="$(curl -sf \
+          releases="$(curl -sfL \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/advplyr/audiobookshelf/releases?per_page=20")"
+            "https://api.github.com/repos/audiobookshelf/audiobookshelf/releases?per_page=20")"
 
           version="$(echo "$releases" | jq -r --arg cutoff "$cutoff" '
             [ .[] | select(.draft==false and .prerelease==false and .published_at <= $cutoff) ]
@@ -63,7 +63,7 @@ jobs:
           fi
 
           if [[ -z "$version" ]]; then
-            echo "::notice::No advplyr/audiobookshelf release has cleared the 2-day buffer yet"
+            echo "::notice::No audiobookshelf/audiobookshelf release has cleared the 2-day buffer yet"
             echo "eligible_version=" >> "$GITHUB_OUTPUT"
           else
             if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -183,7 +183,7 @@ jobs:
       - name: Dry run summary (no build/push/commit)
         if: github.event.inputs.dry_run == 'true'
         run: |
-          echo "DRY RUN: would publish advplyr/audiobookshelf v${ELIGIBLE_VERSION}"
+          echo "DRY RUN: would publish audiobookshelf/audiobookshelf v${ELIGIBLE_VERSION}"
 
       - name: Build, push, pin digests, and publish (abs-build.sh)
         if: github.event.inputs.dry_run != 'true'
@@ -191,7 +191,7 @@ jobs:
         run: |
           ./abs-build.sh --publish \
             --abs-version "${ELIGIBLE_VERSION}" \
-            --notes "Automated update: bump bundled advplyr/audiobookshelf to v${ELIGIBLE_VERSION}"
+            --notes "Automated update: bump bundled audiobookshelf/audiobookshelf to v${ELIGIBLE_VERSION}"
 
       - name: Log published app version
         if: github.event.inputs.dry_run != 'true'

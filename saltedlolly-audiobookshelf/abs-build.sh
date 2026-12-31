@@ -65,7 +65,7 @@ Options:
   --notes <text>         : Custom release notes (for --publish mode)
   --bump                 : Force UI version increment (even without code changes)
   --abs-version <X.Y.Z>  : Skip the upstream GitHub release check and use this exact
-                           advplyr/audiobookshelf version (for CI/automation)
+                           audiobookshelf/audiobookshelf version (for CI/automation)
   --localtest            : Build multi-arch, push to GHCR, and deploy to umbrel-dev ($UMBREL_DEV_HOST)
   --publish              : Build multi-arch, push to GHCR (for production)
 
@@ -291,7 +291,7 @@ update_abs_version() {
   else
     # Get latest stable release tag from GitHub (not edge/develop)
     echo "Fetching latest stable ABS version from GitHub..."
-    latest_version=$(curl -s https://api.github.com/repos/advplyr/audiobookshelf/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
+    latest_version=$(curl -sL https://api.github.com/repos/audiobookshelf/audiobookshelf/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'v' -f2)
 
     if [[ -z "$latest_version" ]]; then
       echo "❌ Error: Could not fetch latest version from GitHub" >&2
@@ -434,7 +434,7 @@ update_release_notes() {
   echo "Fetching Audiobookshelf's own release notes for v$abs_version..."
   local releases_file
   releases_file="$(mktemp)"
-  if ! curl -sf "https://api.github.com/repos/advplyr/audiobookshelf/releases?per_page=10" -o "$releases_file"; then
+  if ! curl -sfL "https://api.github.com/repos/audiobookshelf/audiobookshelf/releases?per_page=10" -o "$releases_file"; then
     echo "⚠️  Could not fetch upstream release notes, leaving releaseNotes as-is" >&2
     rm -f "$releases_file"
     return
@@ -490,7 +490,7 @@ for r in selected:
     sections.append(f"  Audiobookshelf {r['tag_name']}\n\n{format_body(r.get('body') or '(no notes provided)', r.get('html_url', ''))}")
 
 upstream_block = "\n\n\n".join(sections)
-upstream_block += "\n\n\n  See the full release history: https://github.com/advplyr/audiobookshelf/releases"
+upstream_block += "\n\n\n  See the full release history: https://github.com/audiobookshelf/audiobookshelf/releases"
 
 text = app_yml_path.read_text()
 m = re.search(r"^releaseNotes:\s*>-\n((?:.*\n)*?)(?=^\S)", text, re.MULTILINE)
